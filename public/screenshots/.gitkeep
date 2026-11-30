@@ -1,0 +1,8 @@
+# Optional Product Screenshots
+
+Drop real PNG screenshots here to reveal them automatically on the page (missing files remain cleanly hidden with zero broken image icons):
+
+- `iamscope.png` — IAMScope UI capture (1440×900 recommended)
+- `reconcilyx.png` — Reconcilyx dashboard or CLI/metrics capture
+- `metis.png` — Metis live platform capture
+- `gcc-gitops-idp.png` — Live Argo CD sync dashboard capture

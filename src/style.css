@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* Active scroll-spy navigation state */
+.nav-spy-link[data-active="true"] .nav-indicator {
+  width: 3rem;
+  background-color: #34d399;
+}
+
+.nav-spy-link[data-active="true"] .nav-label {
+  color: #f5f5f5;
+}
+
+/* Clean black-and-white print export */
+@media print {
+  @page {
+    margin: 1.2cm 1.4cm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+    color-scheme: light !important;
+  }
+
+  .print-hide,
+  dialog {
+    display: none !important;
+  }
+
+  .print-layout {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-rail {
+    position: static !important;
+    height: auto !important;
+    width: 100% !important;
+    padding: 0 0 1rem !important;
+    border-bottom: 1px solid #d4d4d4;
+    margin-bottom: 1.25rem;
+  }
+
+  .print-main {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .print-main > section + section {
+    margin-top: 1.5rem !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-url-link[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    color: #525252;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,24 +1,26 @@
 # Engineering Portfolio — Aryan Kapoor
 
-Two-layer static engineering portfolio (zero frameworks, zero build step) designed for a 15-second recruiter scan with native `<dialog>` architecture & trade-offs deep-dives for engineers.
+Minimal monochrome engineering portfolio built with Vite, Tailwind CSS, TypeScript, and Lucide icons.
 
-## Local Assets
+## Static Assets (`public/`)
 
-Files in `./assets/`:
+Place static files in `./public/` so Vite serves them at root paths:
 
-- `./assets/avatar.png` — Portrait image (falls back to `./assets/avatar-placeholder.svg` if absent).
-- `./assets/resume.pdf` — Resume PDF linked from the header navigation.
+- `public/avatar.png` — Served at `/avatar.png` (falls back automatically to a monochrome `AK` circle if missing).
+- `public/resume.pdf` — Served at `/resume.pdf` (linked from the primary Resume button).
+- `public/screenshots/` — Optional product captures (`iamscope.png`, `reconcilyx.png`, `metis.png`, `gcc-gitops-idp.png`). Hidden by default until the file is added, then revealed automatically on load.
 
-## Local Preview
+## Local Development & Build
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # Type-checks and builds static output to dist/
+npm run preview  # Preview the production build locally
 ```
-
-Then open `http://localhost:8000`.
 
 ## Deploy on Vercel
 
-1. Import this repository in Vercel (or run `vercel` from the project root).
-2. Set **Framework Preset** to **Other** and **Output Directory** to `.` (leave **Build Command** empty).
+1. Push this repository to GitHub and import it in Vercel (or run `vercel`).
+2. Vercel auto-detects **Vite** (`npm run build`, output directory `dist`).
 3. Security and caching headers are applied automatically via `vercel.json`.
